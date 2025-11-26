@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstralGram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c1e, #1a1a2e);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Сайдбар */
+        .sidebar {
+            width: 300px;
+            background: rgba(20, 20, 40, 0.9);
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .user-info {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .phone {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .menu {
+            flex: 1;
+            padding: 10px 0;
+        }
+
+        .menu-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            border-left: 3px solid #6a11cb;
+        }
+
+        .menu-icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Основной контент */
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(15, 15, 30, 0.9);
+        }
+
+        .content-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #333;
+            background: rgba(25, 25, 45, 0.9);
+        }
+
+        .content-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* Страница профиля */
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            border: 3px solid #444;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-phone {
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #6a11cb;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* NFT секция */
+        .nft-section {
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #6a11cb;
+        }
+
+        .nft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .nft-item {
+            background: rgba(40, 40, 60, 0.8);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .nft-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .nft-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .nft-name {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .nft-level {
+            color: #ffcc00;
+            font-size: 0.9rem;
+        }
+
+        .upgrade-btn {
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .upgrade-btn:hover {
+            background: #5a0db5;
+        }
+
+        .upgrade-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        /* Фоны профиля */
+        .backgrounds-section {
+            width: 100%;
+        }
+
+        .backgrounds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .background-item {
+            background: rgba(40, 40, 60, 0.8);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .background-item:hover {
+            border-color: #6a11cb;
+        }
+
+        .background-item.active {
+            border-color: #ffcc00;
+        }
+
+        .background-preview {
+            height: 100px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .background-black {
+            background: #000;
+            color: white;
+        }
+
+        .background-onix {
+            background: linear-gradient(135deg, #333, #555);
+            color: white;
+        }
+
+        .background-rainbow {
+            background: linear-gradient(135deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #0000ff, #9900ff);
+            color: white;
+        }
+
+        .background-price {
+            color: #ffcc00;
+            margin: 10px 0;
+        }
+
+        .buy-btn {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .buy-btn:hover {
+            background: #1a67e8;
+        }
+
+        .buy-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        /* Чат */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-header {
+            padding: 15px;
+            border-bottom: 1px solid #333;
+            background: rgba(25, 25, 45, 0.9);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background: rgba(60, 60, 80, 0.8);
+            border-bottom-left-radius: 0;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: rgba(106, 17, 203, 0.8);
+            border-bottom-right-radius: 0;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .message-text {
+            line-height: 1.4;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #333;
+            background: rgba(25, 25, 45, 0.9);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            outline: none;
+        }
+
+        .chat-input button {
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            margin-left: 10px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .chat-input button:hover {
+            background: #5a0db5;
+        }
+
+        /* Админ панель */
+        .admin-panel {
+            width: 100%;
+        }
+
+        .admin-section {
+            background: rgba(40, 40, 60, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .admin-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #6a11cb;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .admin-input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            outline: none;
+        }
+
+        .admin-btn {
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .admin-btn:hover {
+            background: #5a0db5;
+        }
+
+        .admin-btn.danger {
+            background: #e74c3c;
+        }
+
+        .admin-btn.danger:hover {
+            background: #c0392b;
+        }
+
+        .users-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .user-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #444;
+        }
+
+        .user-phone {
+            font-weight: bold;
+        }
+
+        .user-stars {
+            color: #ffcc00;
+        }
+
+        /* Аутентификация */
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #0c0c1e, #1a1a2e);
+        }
+
+        .auth-box {
+            background: rgba(30, 30, 50, 0.9);
+            border-radius: 10px;
+            padding: 30px;
+            width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .auth-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #6a11cb;
+            font-size: 1.5rem;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            outline: none;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: #6a11cb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .auth-btn:hover {
+            background: #5a0db5;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 15px;
+            color: #aaa;
+        }
+
+        .auth-link {
+            color: #6a11cb;
+            cursor: pointer;
+        }
+
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .notification.show {
+            opacity: 1;
+        }
+
+        .notification.success {
+            background: #2ecc71;
+        }
+
+        .notification.error {
+            background: #e74c3c;
+        }
+
+        /* Скрытые элементы */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Экран аутентификации -->
+    <div id="auth-screen" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-title">AstralGram</div>
+            <div id="login-form">
+                <input type="text" id="login-phone" class="auth-input" placeholder="Номер телефона (+888 XXX XXX)">
+                <input type="text" id="login-code" class="auth-input" placeholder="Код">
+                <button class="auth-btn" onclick="login()">Войти</button>
+                <div class="auth-switch">
+                    Нет аккаунта? <span class="auth-link" onclick="showRegister()">Зарегистрироваться</span>
+                </div>
+            </div>
+            <div id="register-form" class="hidden">
+                <input type="text" id="register-phone" class="auth-input" placeholder="Номер телефона (+888 XXX XXX)">
+                <button class="auth-btn" onclick="register()">Зарегистрироваться</button>
+                <div class="auth-switch">
+                    Есть аккаунт? <span class="auth-link" onclick="showLogin()">Войти</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной интерфейс -->
+    <div id="main-app" class="container hidden">
+        <!-- Сайдбар -->
+        <div class="sidebar">
+            <div class="logo">
+                <h1>AstralGram</h1>
+            </div>
+            <div class="user-info">
+                <div class="avatar" id="user-avatar">U</div>
+                <div class="user-details">
+                    <div class="name" id="user-name">Пользователь</div>
+                    <div class="phone" id="user-phone">+888 XXX XXX</div>
+                </div>
+            </div>
+            <div class="menu">
+                <div class="menu-item active" data-page="profile">
+                    <span class="menu-icon">👤</span> Профиль
+                </div>
+                <div class="menu-item" data-page="nft">
+                    <span class="menu-icon">⭐</span> Мои NFT
+                </div>
+                <div class="menu-item" data-page="backgrounds">
+                    <span class="menu-icon">🎨</span> Фоны профиля
+                </div>
+                <div class="menu-item" data-page="chat">
+                    <span class="menu-icon">💬</span> Чат с ботом
+                </div>
+                <div class="menu-item admin-only hidden" data-page="admin" id="admin-menu">
+                    <span class="menu-icon">⚙️</span> Админ панель
+                </div>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <div class="content">
+            <div class="content-header">
+                <h2 id="page-title">Профиль</h2>
+            </div>
+            <div class="content-body">
+                <!-- Страница профиля -->
+                <div id="profile-page" class="profile">
+                    <div class="profile-avatar" id="profile-avatar">U</div>
+                    <div class="profile-name" id="profile-name">Пользователь</div>
+                    <div class="profile-phone" id="profile-phone">+888 XXX XXX</div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-value" id="stat-stars">0</div>
+                            <div class="stat-label">Звезды</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="stat-nft">0</div>
+                            <div class="stat-label">NFT</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="stat-backgrounds">0</div>
+                            <div class="stat-label">Фоны</div>
+                        </div>
+                    </div>
+                    
+                    <div class="nft-section">
+                        <div class="section-title">Мои NFT</div>
+                        <div class="nft-grid" id="profile-nft-grid">
+                            <!-- NFT будут добавлены динамически -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Страница NFT -->
+                <div id="nft-page" class="hidden">
+                    <div class="section-title">Мои NFT звезды</div>
+                    <div class="nft-grid" id="nft-grid">
+                        <!-- NFT будут добавлены динамически -->
+                    </div>
+                </div>
+
+                <!-- Страница фонов -->
+                <div id="backgrounds-page" class="hidden">
+                    <div class="section-title">Фоны профиля</div>
+                    <div class="backgrounds-grid">
+                        <div class="background-item active" data-background="default">
+                            <div class="background-preview" style="background: #1a1a2e; color: white;">Текущий</div>
+                            <div class="background-name">Стандартный</div>
+                            <div class="background-price">Бесплатно</div>
+                        </div>
+                        <div class="background-item" data-background="black">
+                            <div class="background-preview background-black">Черный</div>
+                            <div class="background-name">Черный фон</div>
+                            <div class="background-price">100 звезд</div>
+                            <button class="buy-btn" onclick="buyBackground('black', 100)">Купить</button>
+                        </div>
+                        <div class="background-item" data-background="onix">
+                            <div class="background-preview background-onix">Оникс</div>
+                            <div class="background-name">Оникс фон</div>
+                            <div class="background-price">500 звезд</div>
+                            <button class="buy-btn" onclick="buyBackground('onix', 500)">Купить</button>
+                        </div>
+                        <div class="background-item" data-background="rainbow">
+                            <div class="background-preview background-rainbow">Радуга</div>
+                            <div class="background-name">Радужный фон</div>
+                            <div class="background-price">1000 звезд</div>
+                            <button class="buy-btn" onclick="buyBackground('rainbow', 1000)">Купить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Чат с ботом -->
+                <div id="chat-page" class="hidden">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <h3>Чат с ботом AstralGram</h3>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message bot">
+                                <div class="message-sender">AstralBot</div>
+                                <div class="message-text">Привет! Я бот AstralGram. Чем могу помочь?</div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chat-input" placeholder="Введите сообщение...">
+                            <button onclick="sendMessage()">Отправить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Админ панель -->
+                <div id="admin-page" class="admin-panel hidden">
+                    <div class="admin-section">
+                        <div class="admin-title">Управление пользователями</div>
+                        <div class="admin-controls">
+                            <input type="text" id="admin-phone" class="admin-input" placeholder="Номер пользователя">
+                            <input type="number" id="admin-stars" class="admin-input" placeholder="Количество звезд">
+                            <button class="admin-btn" onclick="giveStars()">Выдать звезды</button>
+                        </div>
+                        <div class="admin-controls">
+                            <input type="text" id="admin-nft-user" class="admin-input" placeholder="Номер пользователя">
+                            <input type="number" id="admin-nft-count" class="admin-input" placeholder="Количество NFT" value="30">
+                            <button class="admin-btn" onclick="giveNFT()">Выдать NFT</button>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-section">
+                        <div class="admin-title">Список пользователей</div>
+                        <div class="users-list" id="users-list">
+                            <!-- Пользователи будут добавлены динамически -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Данные приложения
+        let users = {
+            '+888 000 000': {
+                password: '000',
+                name: 'Обычный пользователь',
+                stars: 100,
+                nft: [],
+                backgrounds: ['default'],
+                activeBackground: 'default',
+                isAdmin: false
+            },
+            '+1488 777 666': {
+                password: 'op900',
+                name: 'Администратор',
+                stars: 5000,
+                nft: [],
+                backgrounds: ['default', 'black', 'onix', 'rainbow'],
+                activeBackground: 'rainbow',
+                isAdmin: true
+            }
+        };
+
+        let currentUser = null;
+        let nftCounter = 1;
+
+        // Инициализация NFT для админа
+        for (let i = 0; i < 30; i++) {
+            users['+1488 777 666'].nft.push({
+                id: nftCounter++,
+                name: `NFT Звезда ${i+1}`,
+                level: 1,
+                type: 'star'
+            });
+        }
+
+        // Показать уведомление
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.className = 'notification';
+            }, 3000);
+        }
+
+        // Переключение между формами входа и регистрации
+        function showRegister() {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+        }
+
+        // Регистрация
+        function register() {
+            const phone = document.getElementById('register-phone').value.trim();
+            
+            if (!phone.match(/^\+\d{3} \d{3} \d{3}$/)) {
+                showNotification('Неверный формат номера! Используйте: +888 XXX XXX', 'error');
+                return;
+            }
+            
+            if (users[phone]) {
+                showNotification('Пользователь с таким номером уже существует!', 'error');
+                return;
+            }
+            
+            // Создаем нового пользователя
+            users[phone] = {
+                password: '000', // Стандартный пароль
+                name: `Пользователь ${phone}`,
+                stars: 100,
+                nft: [],
+                backgrounds: ['default'],
+                activeBackground: 'default',
+                isAdmin: false
+            };
+            
+            showNotification('Аккаунт успешно создан! Пароль: 000', 'success');
+            showLogin();
+            document.getElementById('login-phone').value = phone;
+        }
+
+        // Вход
+        function login() {
+            const phone = document.getElementById('login-phone').value.trim();
+            const code = document.getElementById('login-code').value.trim();
+            
+            if (!users[phone]) {
+                showNotification('Пользователь не найден!', 'error');
+                return;
+            }
+            
+            if (users[phone].password !== code) {
+                showNotification('Неверный код!', 'error');
+                return;
+            }
+            
+            currentUser = phone;
+            showMainApp();
+        }
+
+        // Показать основное приложение
+        function showMainApp() {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            
+            updateUserInfo();
+            updateNFTDisplay();
+            
+            // Показать/скрыть админ-меню
+            if (users[currentUser].isAdmin) {
+                document.getElementById('admin-menu').classList.remove('hidden');
+            }
+        }
+
+        // Обновить информацию о пользователе
+        function updateUserInfo() {
+            const user = users[currentUser];
+            
+            document.getElementById('user-name').textContent = user.name;
+            document.getElementById('user-phone').textContent = currentUser;
+            document.getElementById('profile-name').textContent = user.name;
+            document.getElementById('profile-phone').textContent = currentUser;
+            document.getElementById('stat-stars').textContent = user.stars;
+            document.getElementById('stat-nft').textContent = user.nft.length;
+            document.getElementById('stat-backgrounds').textContent = user.backgrounds.length;
+            
+            // Обновить аватар
+            const avatar = user.name.charAt(0).toUpperCase();
+            document.getElementById('user-avatar').textContent = avatar;
+            document.getElementById('profile-avatar').textContent = avatar;
+            
+            // Применить выбранный фон
+            document.body.style.background = getBackgroundStyle(user.activeBackground);
+        }
+
+        // Получить стиль фона
+        function getBackgroundStyle(background) {
+            switch(background) {
+                case 'black': return '#000';
+                case 'onix': return 'linear-gradient(135deg, #333, #555)';
+                case 'rainbow': return 'linear-gradient(135deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #0000ff, #9900ff)';
+                default: return 'linear-gradient(135deg, #0c0c1e, #1a1a2e)';
+            }
+        }
+
+        // Обновить отображение NFT
+        function updateNFTDisplay() {
+            const user = users[currentUser];
+            const nftGrid = document.getElementById('nft-grid');
+            const profileNFTGrid = document.getElementById('profile-nft-grid');
+            
+            nftGrid.innerHTML = '';
+            profileNFTGrid.innerHTML = '';
+            
+            if (user.nft.length === 0) {
+                nftGrid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 20px;">У вас пока нет NFT</div>';
+                profileNFTGrid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 20px;">У вас пока нет NFT</div>';
+                return;
+            }
+            
+            user.nft.forEach(nft => {
+                const nftElement = document.createElement('div');
+                nftElement.className = 'nft-item';
+                nftElement.innerHTML = `
+                    <div class="nft-icon">⭐</div>
+                    <div class="nft-name">${nft.name}</div>
+                    <div class="nft-level">Уровень: ${nft.level}</div>
+                    <button class="upgrade-btn" onclick="upgradeNFT(${nft.id})" ${user.stars < nft.level * 10 ? 'disabled' : ''}>
+                        Улучшить (${nft.level * 10} звезд)
+                    </button>
+                `;
+                
+                nftGrid.appendChild(nftElement.cloneNode(true));
+                profileNFTGrid.appendChild(nftElement);
+            });
+        }
+
+        // Улучшить NFT
+        function upgradeNFT(nftId) {
+            const user = users[currentUser];
+            const nft = user.nft.find(n => n.id === nftId);
+            
+            if (!nft) return;
+            
+            const cost = nft.level * 10;
+            
+            if (user.stars < cost) {
+                showNotification('Недостаточно звезд для улучшения!', 'error');
+                return;
+            }
+            
+            user.stars -= cost;
+            nft.level++;
+            
+            updateUserInfo();
+            updateNFTDisplay();
+            showNotification(`NFT "${nft.name}" улучшена до уровня ${nft.level}!`, 'success');
+        }
+
+        // Купить фон
+        function buyBackground(background, cost) {
+            const user = users[currentUser];
+            
+            if (user.backgrounds.includes(background)) {
+                showNotification('У вас уже есть этот фон!', 'error');
+                return;
+            }
+            
+            if (user.stars < cost) {
+                showNotification('Недостаточно звезд для покупки!', 'error');
+                return;
+            }
+            
+            user.stars -= cost;
+            user.backgrounds.push(background);
+            
+            updateUserInfo();
+            showNotification(`Фон "${background}" успешно куплен!`, 'success');
+        }
+
+        // Отправка сообщения в чат
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const chatMessages = document.getElementById('chat-messages');
+            
+            // Сообщение пользователя
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.innerHTML = `
+                <div class="message-sender">Вы</div>
+                <div class="message-text">${message}</div>
+            `;
+            chatMessages.appendChild(userMessage);
+            
+            // Ответ бота
+            setTimeout(() => {
+                const botMessage = document.createElement('div');
+                botMessage.className = 'message bot';
+                botMessage.innerHTML = `
+                    <div class="message-sender">AstralBot</div>
+                    <div class="message-text">${getBotResponse(message)}</div>
+                `;
+                chatMessages.appendChild(botMessage);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+            
+            input.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Получить ответ бота
+        function getBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('привет') || lowerMessage.includes('здравствуй')) {
+                return 'Привет! Как дела?';
+            } else if (lowerMessage.includes('nft') || lowerMessage.includes('звезд')) {
+                return 'Вы можете получать NFT звезды и улучшать их в своем профиле!';
+            } else if (lowerMessage.includes('фон') || lowerMessage.includes('оформление')) {
+                return 'В разделе "Фоны профиля" вы можете приобрести различные фоны для своего профиля!';
+            } else if (lowerMessage.includes('админ') || lowerMessage.includes('администратор')) {
+                return 'Администраторы могут выдавать звезды и NFT через админ-панель.';
+            } else {
+                return 'Интересно! Расскажите мне больше.';
+            }
+        }
+
+        // Админ функции
+        function giveStars() {
+            if (!users[currentUser].isAdmin) {
+                showNotification('У вас нет прав администратора!', 'error');
+                return;
+            }
+            
+            const phone = document.getElementById('admin-phone').value.trim();
+            const stars = parseInt(document.getElementById('admin-stars').value);
+            
+            if (!users[phone]) {
+                showNotification('Пользователь не найден!', 'error');
+                return;
+            }
+            
+            if (isNaN(stars) || stars <= 0) {
+                showNotification('Введите корректное количество звезд!', 'error');
+                return;
+            }
+            
+            users[phone].stars += stars;
+            showNotification(`Пользователю ${phone} выдано ${stars} звезд!`, 'success');
+            
+            // Обновить информацию, если пользователь - это текущий пользователь
+            if (phone === currentUser) {
+                updateUserInfo();
+            }
+            
+            updateUsersList();
+        }
+
+        function giveNFT() {
+            if (!users[currentUser].isAdmin) {
+                showNotification('У вас нет прав администратора!', 'error');
+                return;
+            }
+            
+            const phone = document.getElementById('admin-nft-user').value.trim();
+            const count = parseInt(document.getElementById('admin-nft-count').value);
+            
+            if (!users[phone]) {
+                showNotification('Пользователь не найден!', 'error');
+                return;
+            }
+            
+            if (isNaN(count) || count <= 0) {
+                showNotification('Введите корректное количество NFT!', 'error');
+                return;
+            }
+            
+            for (let i = 0; i < count; i++) {
+                users[phone].nft.push({
+                    id: nftCounter++,
+                    name: `NFT Звезда ${users[phone].nft.length + 1}`,
+                    level: 1,
+                    type: 'star'
+                });
+            }
+            
+            showNotification(`Пользователю ${phone} выдано ${count} NFT!`, 'success');
+            
+            // Обновить информацию, если пользователь - это текущий пользователь
+            if (phone === currentUser) {
+                updateUserInfo();
+                updateNFTDisplay();
+            }
+            
+            updateUsersList();
+        }
+
+        // Обновить список пользователей в админ-панели
+        function updateUsersList() {
+            const usersList = document.getElementById('users-list');
+            usersList.innerHTML = '';
+            
+            for (const phone in users) {
+                const user = users[phone];
+                const userRow = document.createElement('div');
+                userRow.className = 'user-row';
+                userRow.innerHTML = `
+                    <div class="user-phone">${phone}</div>
+                    <div class="user-stars">${user.stars} звезд</div>
+                    <div class="user-nft">${user.nft.length} NFT</div>
+                `;
+                usersList.appendChild(userRow);
+            }
+        }
+
+        // Переключение между страницами
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', () => {
+                // Убрать активный класс у всех пунктов меню
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                // Добавить активный класс к текущему пункту
+                item.classList.add('active');
+                
+                // Скрыть все страницы
+                document.querySelectorAll('.tab-content').forEach(page => page.classList.add('hidden'));
+                
+                // Показать выбранную страницу
+                const pageId = item.getAttribute('data-page') + '-page';
+                document.getElementById(pageId).classList.remove('hidden');
+                
+                // Обновить заголовок
+                document.getElementById('page-title').textContent = item.textContent.trim();
+                
+                // Особые действия для некоторых страниц
+                if (item.getAttribute('data-page') === 'admin') {
+                    updateUsersList();
+                }
+            });
+        });
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            // Добавляем обработчик Enter в поле ввода чата
+            document.getElementById('chat-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
